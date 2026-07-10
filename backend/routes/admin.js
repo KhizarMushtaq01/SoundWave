@@ -1,0 +1,16 @@
+import { Router } from 'express';
+import { getDashboard, getUsers, updateUser, deleteUser, getPendingSongs, approveSong, rejectSong, getAllSongs, featurePlaylist, getActivityLog } from '../controllers/adminController.js';
+import { protect, restrictTo } from '../middleware/auth.js';
+const r = Router();
+r.use(protect, restrictTo('admin'));
+r.get('/dashboard', getDashboard);
+r.get('/users', getUsers);
+r.put('/users/:id', updateUser);
+r.delete('/users/:id', deleteUser);
+r.get('/songs', getAllSongs);
+r.get('/songs/pending', getPendingSongs);
+r.post('/songs/:id/approve', approveSong);
+r.post('/songs/:id/reject', rejectSong);
+r.put('/playlists/:id/feature', featurePlaylist);
+r.get('/activity', getActivityLog);
+export default r;

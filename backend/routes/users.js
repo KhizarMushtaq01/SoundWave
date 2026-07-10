@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { getProfile, updateProfile, updateAvatar, followUser, getLikedSongs, getRecentlyPlayed, subscribePremium } from '../controllers/userController.js';
+import { protect } from '../middleware/auth.js';
+import { uploadAvatar } from '../middleware/upload.js';
+const r = Router();
+r.get('/profile/:username', getProfile);
+r.put('/profile', protect, updateProfile);
+r.put('/avatar', protect, uploadAvatar.single('avatar'), updateAvatar);
+r.post('/follow/:id', protect, followUser);
+r.get('/liked-songs', protect, getLikedSongs);
+r.get('/recently-played', protect, getRecentlyPlayed);
+r.post('/subscribe-premium', protect, subscribePremium);
+export default r;

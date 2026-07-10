@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { register, login, getMe, forgotPassword, resetPassword, changePassword } from '../controllers/authController.js';
+import { protect } from '../middleware/auth.js';
+const r = Router();
+r.post('/register', register);
+r.post('/login', login);
+r.get('/me', protect, getMe);
+r.post('/forgot-password', forgotPassword);
+r.post('/reset-password/:token', resetPassword);
+r.post('/change-password', protect, changePassword);
+export default r;

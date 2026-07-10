@@ -1,0 +1,16 @@
+import { Router } from 'express';
+import { createPlaylist, getPlaylists, getPlaylist, addToPlaylist, removeFromPlaylist, followPlaylist, getUserPlaylists, updatePlaylist, deletePlaylist, getFeatured } from '../controllers/playlistController.js';
+import { protect, optionalAuth } from '../middleware/auth.js';
+import { uploadCover } from '../middleware/upload.js';
+const r = Router();
+r.get('/', getPlaylists);
+r.get('/featured', getFeatured);
+r.get('/mine', protect, getUserPlaylists);
+r.get('/:id', optionalAuth, getPlaylist);
+r.post('/', protect, uploadCover.single('cover'), createPlaylist);
+r.put('/:id', protect, uploadCover.single('cover'), updatePlaylist);
+r.delete('/:id', protect, deletePlaylist);
+r.post('/:id/songs', protect, addToPlaylist);
+r.delete('/:id/songs/:songId', protect, removeFromPlaylist);
+r.post('/:id/follow', protect, followPlaylist);
+export default r;

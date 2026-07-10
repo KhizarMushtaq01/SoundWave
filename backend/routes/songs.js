@@ -1,0 +1,16 @@
+import { Router } from 'express';
+import { uploadSong, getSongs, getSong, playSong, likeSong, updateSong, deleteSong, getArtistSongs, getTrending, getNewReleases } from '../controllers/songController.js';
+import { protect, optionalAuth } from '../middleware/auth.js';
+import { uploadSongWithCover, uploadCover } from '../middleware/upload.js';
+const r = Router();
+r.get('/', getSongs);
+r.get('/trending', getTrending);
+r.get('/new-releases', getNewReleases);
+r.get('/artist/:artistId', getArtistSongs);
+r.get('/:id', getSong);
+r.post('/', protect, uploadSongWithCover.fields([{ name:'audio',maxCount:1 },{ name:'cover',maxCount:1 }]), uploadSong);
+r.post('/:id/play', optionalAuth, playSong);
+r.post('/:id/like', protect, likeSong);
+r.put('/:id', protect, uploadCover.single('cover'), updateSong);
+r.delete('/:id', protect, deleteSong);
+export default r;
